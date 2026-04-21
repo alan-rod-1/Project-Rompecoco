@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rompecoco - Menú Principal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="game-container">
+    
+    <section id="menu-principal" class="screen">
+        <div class="overlay">
+            <h1 class="title">ROMPECOCO</h1>
+            <div class="buttons-container">
+                <button class="btn btn-iniciar" onclick="mostrarPantalla('pantalla-niveles')">Iniciar</button>
+                <button class="btn btn-integrantes" onclick="mostrarPantalla('pantalla-integrantes')">Integrantes del equipo</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="pantalla-niveles" class="screen oculto">
+        <div class="overlay dark-overlay">
+            <h2 class="subtitle">Niveles</h2>
+            
+            <div class="niveles-grid">
+                <button class="btn-nivel" onclick="iniciarJuego('pantalla-nivel1', '../ASSETS/Imagen_2.jpg')">1</button>
+                <button class="btn-nivel" onclick="iniciarSopaDeLetras()">2</button>
+                <button class="btn-nivel" onclick="iniciarNivel3()">3</button>
+                <button class="btn-nivel" onclick="iniciarNivel4()">4</button>
+                <button class="btn-nivel" onclick="iniciarNivel5()">5</button>
+            </div>
+
+            <button class="btn-volver" onclick="mostrarPantalla('menu-principal')">
+                <span>↩</span> Volver
+            </button>
+        </div>
+    </section>
+
+    <section id="pantalla-integrantes" class="screen oculto">
+    <div class="overlay dark-overlay">
+        <h2 class="subtitle">Integrantes del equipo</h2>
+        
+        <div class="cuadro-amarillo">
+            <ul>
+                <li>Yenifer García Pérez</li>
+                <li>Itzel Muñoz Arriaga</li>
+                <li>Emmanuel Gonzalez Santizo</li>
+                <li>Isaias Vazquez Morales</li>
+                <li>Ulises Rosales Muñoz</li>
+            </ul>
+        </div>
+
+        <button class="btn-volver" onclick="mostrarPantalla('menu-principal')">
+            <span>↩</span> Volver
+        </button>
+    </div>
+</section>
+
+<section id="pantalla-nivel1" class="screen oculto">
+    <div class="overlay dark-overlay game-layout">
+        
+        <header class="game-header">
+            <h2 class="subtitle">Nivel 1</h2>
+            <p class="instrucciones">Arrastra las piezas para completar el rompecabezas</p>
+        </header>
+
+        <div class="game-area">
+            <div id="piezas-izq" class="contenedor-piezas"></div>
+
+            <div id="tablero" class="tablero-grid"></div>
+
+            <div id="piezas-der" class="contenedor-piezas"></div>
+
+            <div class="info-container-flotante">
+                <button id="btn-info" class="btn-info" onclick="toggleInfo()">
+                    <i>i</i>
+                </button>
+                <div id="info-modal" class="info-modal oculto">
+                    <p>La famosa foto conocida como «Alzando la bandera sobre Iwo Jima» es una de las imágenes más icónicas de la Segunda Guerra Mundial. Esta foto captura el momento en que los soldados estadounidenses levantaron la bandera de los Estados Unidos en el monte Suribachi, en la isla de Iwo Jima, durante la batalla por la conquista de la isla.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer class="game-footer">
+            <button class="btn-volver" onclick="mostrarPantalla('pantalla-niveles')">
+                <span>↩</span> Volver
+            </button>
+        </footer>
+
+    </div>
+</section>
+
+<section id="pantalla-nivel2" class="screen oculto">
+    <div class="overlay dark-overlay game-layout">
+        
+        <header class="game-header">
+            <h2 class="subtitle">Nivel 2</h2>
+            <p class="instrucciones">Encuentra las palabras relacionadas con la II Guerra Mundial</p>
+        </header>
+
+        <div class="game-area-sopa">
+            <div id="lista-izq" class="lista-palabras">
+                <span id="word-HITLER">HITLER</span>
+                <span id="word-TRATADO">TRATADO</span>
+                <span id="word-ALEMANIA">ALEMANIA</span>
+                <span id="word-INVASION">INVASION</span>
+                <span id="word-NAZISMO">NAZISMO</span>
+            </div>
+
+            <div id="sopa-container" class="sopa-grid"></div>
+
+            <div id="lista-der" class="lista-palabras">
+                <span id="word-ALIADOS">ALIADOS</span>
+                <span id="word-MUERTES">MUERTES</span>
+                <span id="word-EJERCITO">EJERCITO</span>
+                <span id="word-JAPON">JAPON</span>
+                <span id="word-GENOCIDIO">GENOCIDIO</span>
+            </div>
+        </div>
+
+        <footer class="game-footer">
+            <button class="btn-volver" onclick="mostrarPantalla('pantalla-niveles')">
+                <span>↩</span> Volver
+            </button>
+        </footer>
+    </div>
+</section>
+
+<section id="pantalla-nivel3" class="screen oculto">
+    <div class="overlay dark-overlay game-layout">
+        
+        <header class="game-header">
+            <h2 class="subtitle">Nivel 3</h2>
+            <p class="instrucciones">Relaciona a cada personaje con su descripción histórica</p>
+        </header>
+
+        <div class="nivel3-container">
+
+            <!-- PERSONAJES (FIJOS) -->
+            <div id="personajes" class="personajes-grid"></div>
+
+            <!-- DESCRIPCIONES (DRAG) -->
+            <div id="descripciones" class="descripciones-grid"></div>
+
+        </div>
+
+        <footer class="game-footer">
+            <button class="btn-volver" onclick="mostrarPantalla('pantalla-niveles')">
+                <span>↩</span> Volver
+            </button>
+        </footer>
+
+    </div>
+</section>
+
+<section id="pantalla-nivel4" class="screen oculto">
+    <div class="overlay dark-overlay game-layout">
+        <header class="game-header">
+            <h2 class="subtitle">Nivel 4</h2>
+            <p class="instrucciones">Ordena los hechos históricos de la Segunda Guerra Mundial arrastrándolos al número que corresponda</p>
+        </header>
+
+        <div class="nivel4-container">
+            <div id="col-izq-cronologia" class="columna-cronologia"></div>
+
+            <div id="col-info-eventos" class="columna-info"></div>
+
+            <div id="col-der-eventos" class="columna-eventos"></div>
+        </div>
+
+        <footer class="game-footer">
+            <button class="btn-volver" onclick="mostrarPantalla('pantalla-niveles')">
+                <span>↩</span> Volver
+            </button>
+        </footer>
+    </div>
+</section>
+
+<section id="pantalla-nivel5" class="screen oculto">
+    <div class="overlay dark-overlay game-layout">
+        <header class="game-header">
+            <h2 class="subtitle">Nivel 5</h2>
+            <p class="instrucciones">Gira la ruleta y pregunta</p>
+        </header>
+
+        <div class="ruleta-container-main">
+    <div class="config-ruleta">
+        <label>Cantidad de jugadores</label>
+        <input type="number" id="input-jugadores" min="2" max="20" value="10">
+        <button class="btn-crear" onclick="crearRuleta()">Crear ruleta</button>
+    </div>
+
+    <div class="centro-juego"> 
+        <div class="canvas-container">
+            <div class="flecha-indicadora">▼</div>
+            <canvas id="canvas-ruleta" width="400" height="400"></canvas>
+        </div>
+
+        <div class="controles-ruleta">
+            <button id="btn-girar" class="btn-iniciar" onclick="controlarRuleta()">Girar</button>
+        </div>
+    </div> </div>
+
+        <footer class="game-footer">
+            <button class="btn-volver" onclick="mostrarPantalla('pantalla-niveles')">
+                <span>↩</span> Volver
+            </button>
+        </footer>
+    </div>
+</section>
+
+</main>
+<div id="result-modal" class="modal-resultado oculto">
+            <div class="modal-content">
+                <h3 id="result-titulo"></h3>
+                <p id="result-texto"></p>
+                <div id="result-buttons"></div>
+            </div>
+        </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

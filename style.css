@@ -1,0 +1,655 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial Black', Gadget, sans-serif; /* Una fuente robusta */
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden; /* Evita que el juego se mueva hacia los lados */
+    background-color: #000; /* Esto quita lo blanco por completo */
+}
+
+.menu-screen, .screen {
+    background-image: url('../ASSETS/Imagen_1.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* <--- ESTO es la clave: el fondo se queda quieto mientras el contenido sube */
+    min-height: 100vh; /* Asegura que al menos mida el alto de la pantalla */
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000; /* Por si la imagen tarda en cargar, que se vea negro y no blanco */
+}
+
+.overlay {
+    background-color: rgba(0, 0, 0, 0.7); /* Bajé un poquito la opacidad para que luzca más tu imagen */
+    width: 100%;
+    min-height: 100vh; /* Cambiamos height por min-height */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0; /* Un poco de espacio arriba y abajo para que no pegue a los bordes */
+}
+
+.content {
+    text-align: center;
+}
+
+.title {
+    color: white;
+    font-size: 4rem;
+    letter-spacing: 5px;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+}
+
+.buttons-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Estilo general de los botones */
+.btn {
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    font-weight: bold;
+}
+
+.btn:hover {
+    transform: scale(1.05); /* Efecto de agrandar un poco al pasar el mouse */
+}
+
+/* Botón Iniciar (Amarillo) */
+.btn-iniciar {
+    background-color: #f1c40f; /* Amarillo similar al tuyo */
+    color: black;
+    min-width: 250px;
+}
+
+.btn-iniciar:hover {
+    background-color: #d4ac0d;
+}
+
+/* Botón Integrantes (Verde oscuro) */
+.btn-integrantes {
+    background-color: #145a32; /* Verde oscuro */
+    color: white;
+    font-size: 1.1rem;
+    padding: 10px 30px;
+}
+
+.btn-integrantes:hover {
+    background-color: #0e3f23;
+}
+
+/* Clase para ocultar pantallas */
+.oculto {
+    display: none !important;
+}
+
+
+/* Overlay más oscuro para los niveles */
+.dark-overlay {
+    background-color: rgba(0, 0, 0, 0.9); /* Casi negro como pediste */
+}
+
+.subtitle {
+    color: white;
+    font-size: 3rem;
+    margin-bottom: 50px;
+}
+
+/* Contenedor de los cuadritos 1, 2, 3... */
+.niveles-grid {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 60px;
+}
+
+.btn-nivel {
+    width: 80px;
+    height: 80px;
+    background-color: #f1c40f;
+    border: none;
+    border-radius: 5px;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-nivel:hover {
+    background-color: #d4ac0d;
+    transform: translateY(-5px);
+}
+
+/* Botón Volver estilo Prototipo */
+.btn-volver {
+    background-color: #4e5d6c; /* Color gris azulado del prototipo */
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    font-size: 1.2rem;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-volver span {
+    font-size: 1.5rem;
+}
+
+/* Cuadro amarillo de integrantes */
+.cuadro-amarillo {
+    background-color: #f1c40f; /* El mismo amarillo de los botones */
+    padding: 40px 60px;
+    border-radius: 10px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    max-width: 80%;
+}
+
+.cuadro-amarillo ul {
+    list-style-type: disc;
+    color: black;
+    font-size: 1.8rem;
+    text-align: left; /* Alineado a la izquierda para los nombres */
+    line-height: 1.6; /* Separación entre nombres */
+}
+
+.cuadro-amarillo li {
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* Layout General del Juego */
+.game-layout {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.game-header, .game-footer {
+    text-align: center;
+}
+
+.instrucciones {
+    color: white;
+    font-size: 1.2rem;
+    margin-top: -10px;
+    margin-bottom: 20px;
+}
+
+.game-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-grow: 1;
+}
+
+/* Contenedores de Piezas (Laterales) */
+.contenedor-piezas {
+    width: 150px;
+    height: 400px;
+    border: 2px dashed rgba(255,255,255,0.3);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 10px;
+    overflow-y: auto; /* Por si las piezas no caben */
+}
+
+.relative { position: relative; }
+
+/* El Tablero Central (Silueta) */
+.tablero-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 2px;
+    border: 2px solid white;
+    background-color: rgba(255,255,255,0.1);
+}
+
+/* Espacios vacíos del tablero */
+.espacio {
+    width: 100px;
+    height: 100px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-sizing: border-box;
+}
+
+/* ESTILOS PARA DRAG AND DROP */
+.espacio.hovered {
+    background-color: rgba(241, 196, 15, 0.3); /* Amarillo suave al arrastrar encima */
+    border: 2px solid #f1c40f;
+}
+
+/* La Pieza de Rompecabezas */
+.pieza {
+    width: 100px;
+    height: 100px;
+    border: 1px solid #000;
+    cursor: grab;
+    background-repeat: no-repeat;
+    /* El tamaño de fondo debe coincidir con el tablero total (3x100px) */
+    background-size: 300px 300px; 
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    transition: transform 0.1s;
+}
+
+.pieza:active { cursor: grabbing; }
+.pieza.dragging { opacity: 0.5; transform: scale(1.05); }
+
+/* Este contenedor es el que saca el icono del área de las fotos */
+.info-container-flotante {
+    position: absolute;
+    right: 30px; /* Separación del borde derecho de la pantalla */
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+}
+
+/* El botón INFO E ICONO redondo amarillo */
+.btn-info {
+    background-color: #f1c40f;
+    color: black;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.8rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+/* La ventanita blanca que sale al presionar el botón */
+.info-modal {
+    position: absolute;
+    right: 65px; /* Aparece a la izquierda del botón amarillo */
+    top: -100px;
+    width: 280px;
+    background-color: white;
+    color: black;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: -5px 5px 20px rgba(0,0,0,0.6);
+    z-index: 110;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    text-align: justify;
+}
+
+
+/* MODALES DE RESULTADO (VICTORIA/ERROR) */
+.modal-resultado {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background-color: #333;
+    color: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    border: 2px solid #f1c40f;
+    min-width: 300px;
+}
+
+.modal-content h3 { font-size: 2rem; margin-bottom: 10px; }
+.modal-content p { font-size: 1.2rem; margin-bottom: 20px; }
+
+.btn-modal {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 0 10px;
+}
+
+.btn-continuar { background-color: #2ecc71; color: white; } /* Verde */
+.btn-reintentar { background-color: #e74c3c; color: white; } /* Rojo */
+
+.game-area-sopa {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    margin-top: 20px;
+}
+
+.sopa-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 35px); /* 12 columnas */
+    grid-template-rows: repeat(12, 35px);    /* 12 filas */
+    gap: 2px;
+    background-color: white;
+    padding: 5px;
+    border: 3px solid #f1c40f;
+}
+
+.letra {
+    width: 35px;
+    height: 35px;
+    background-color: white;
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-family: 'Courier New', Courier, monospace;
+    cursor: pointer;
+    user-select: none;
+    user-select: none;           /* Evita que se seleccione el texto en PC */
+    -webkit-user-select: none;    /* Evita que se seleccione en iPhone/Android */
+    touch-action: none;          /* IMPORTANTE: Evita que el cel haga scroll mientras juegas */
+}
+
+
+/* Color mientras arrastras el mouse */
+.letra.seleccionada {
+    background-color: #2ecc71; /* Verde al seleccionar */
+    color: white;
+}
+
+.letra.encontrada {
+    background-color: #27ae60; /* Verde más oscuro cuando ya es parte de una palabra resuelta */
+    color: white;
+}
+
+
+.lista-palabras {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    color: white;
+    font-weight: bold;
+    font-size: 1.5rem;
+    min-width: 150px;
+}
+
+.lista-palabras span {
+    transition: all 0.3s;
+}
+
+.palabra-tachada {
+    text-decoration: line-through;
+    color: gray;
+    opacity: 0.6;
+    font-style: italic;
+}
+
+.nivel3-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.personajes-grid {
+    display: flex;
+    gap: 20px;
+}
+
+.personaje {
+    text-align: center;
+}
+
+.personaje img {
+    width: 100px;
+    height: 120px;
+    border: 2px solid white;
+}
+
+.drop-zone {
+    width: 100px;
+    height: 80px;
+    border: 2px dashed white;
+    margin-top: 10px;
+}
+
+.descripciones-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 800px;
+}
+
+.descripcion {
+    width: 120px;
+    height: 80px;
+    background-color: white;
+    color: black;
+
+    font-size: 0.5rem;   /*  más pequeña */
+    line-height: 1.2;    /* mejora lectura */
+
+    padding: 5px;
+    cursor: grab;
+}
+
+/* NIVELLLLLL 44444*/
+
+.nivel4-container {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    gap: 30px;
+    align-items: start;
+    width: 95%;
+    margin: 20px auto;
+}
+
+.columna-cronologia, .columna-info, .columna-eventos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.fila-cronologia {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-size: 2rem;
+}
+
+.drop-box-cronologia {
+    width: 250px;
+    height: 70px;
+    border: 2px dashed white;
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* La Ventana Blanca de Descripción */
+.info-evento-card {
+    background: white;
+    color: black;
+    padding: 12px;
+    border-radius: 8px;
+    min-height: 70px;
+    font-size: 0.85rem;
+    box-shadow: 4px 4px 10px rgba(0,0,0,0.5);
+    border-left: 5px solid #f1c40f;
+    animation: slideIn 0.4s ease-out;
+}
+
+.info-evento-card strong {
+    display: block;
+    color: #b30000;
+    margin-bottom: 4px;
+    font-size: 1rem;
+}
+
+/* Botones Amarillos Arrastrables */
+.drag-evento {
+    width: 250px;
+    height: 70px;
+    background-color: #f1c40f;
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    cursor: grab;
+    border-radius: 5px;
+    text-align: center;
+    padding: 5px;
+}
+
+.invisible { visibility: hidden; opacity: 0; }
+
+@keyframes slideIn {
+    from { transform: translateX(-20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/*NIVEL 55555555*/
+
+/* Contenedor principal */
+.ruleta-container-main {
+    display: flex;
+    justify-content: center; /* Centra el bloque de la ruleta en la pantalla */
+    align-items: center;
+    position: relative;
+    width: 100%;
+    min-height: 600px;
+}
+
+/* ESTO ES LO QUE PONE EL BOTÓN ABAJO */
+.centro-juego {
+    display: flex;
+    flex-direction: column; /* Apila elementos hacia abajo */
+    align-items: center;    /* Centra horizontalmente la ruleta y el botón */
+    gap: 30px;              /* Espacio entre la ruleta y el botón */
+}
+
+/* Panel Izquierdo: Alineado y ordenado */
+.config-ruleta {
+    position: absolute;
+    left: 20px; /* Pegado a la izquierda */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Alinea label, input y botón a la izquierda */
+    gap: 15px;
+}
+
+.config-ruleta label {
+    color: white;
+    font-weight: bold;
+    width: 100px; /* Hace que el texto salte de línea como en tu foto */
+    text-align: left;
+}
+
+/* Bloque central: Ruleta arriba, botón abajo */
+.centro-juego {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Alineación vertical perfecta */
+    gap: 30px; /* Espacio entre ruleta y botón */
+}
+
+.canvas-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Estilo del botón Girar para que resalte abajo */
+#btn-girar {
+    background-color: #f1c40f;
+    color: black;
+    border: none;
+    padding: 15px 50px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #b7950b;
+}
+
+#btn-girar:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+
+
+.config-ruleta input {
+    width: 130px;
+    height: 50px;
+    font-size: 2rem; /* Número bien visible */
+    text-align: center;
+    border: 3px solid white; /* Borde un poco más grueso */
+    background: transparent; /* Fondo transparente para que se vea el fondo oscuro del juego */
+    color: white;
+    border-radius: 0; /* Sin bordes redondeados para un look más moderno */
+    outline: none;
+}
+
+.btn-crear {
+    background-color: #f1c40f !important;
+    color: black !important; /* Texto negro para contraste */
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: transform 0.2s;
+}
+
+.btn-crear:hover {
+    transform: scale(1.05); /* Efecto sutil al pasar el mouse */
+}
+
+.flecha-indicadora {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 3rem;
+    color: #e74c3c; /* Rojo para la flecha */
+    z-index: 10;
+}
+
+#canvas-ruleta {
+    border: 8px solid #333;
+    border-radius: 50%;
+    background-color: white;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
